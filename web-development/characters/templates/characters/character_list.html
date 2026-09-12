@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personagens</title>
+</head>
+<body>
+    <h1>Personagens</h1>
+    <ul>
+        {% for character in characters %}
+            <li>
+                <strong>{{ character.name }}</strong>
+                {% if character.description %}
+                    <p>{{ character.description }}</p>
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>Nenhum personagem encontrado.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
