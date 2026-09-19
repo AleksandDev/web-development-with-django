@@ -8,22 +8,35 @@ def get_characters():
     else:
         return []
 
+async def translate_value(translator, value, target_language):
+    if isinstance(value, list):
+        return [
+            await translate_value(translator, item, target_language)
+            for item in value
+            if item
+        ]
+
+    result = await translator.translate(
+        value,
+        src="en",
+        dest=target_language
+    )
+    return result.text
+
 async def translate_characters(characters, target_language):
     translated_characters = []
 
     async with Translator() as translator:
         for character in characters:
             translated_character = character.copy()
-            for field in ('name', 'affiliation', 'description'):
+            for field in ('name', 'affiliation', 'enemies'):
                 value = character.get(field)
                 if value:
-                    translated_character[field] = (
-                        await translator.translate(
-                            value,
-                            src="en",
-                            dest=target_language
-                        )
-                    ).text
+                    translated_character[field] = await translate_value(
+                        translator,
+                        value,
+                        target_language
+                    )
 
             translated_characters.append(translated_character)
 
